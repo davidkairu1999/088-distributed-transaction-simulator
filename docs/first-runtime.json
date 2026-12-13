@@ -1,0 +1,1151 @@
+{
+  "status": "PASS",
+  "runtime_kind": "independent inventory, fulfillment and durable orchestrator processes",
+  "python": "3.12.2",
+  "platform": "macOS-26.7.4-arm64-arm-64bit",
+  "checks": {
+    "successful_saga_and_exact_conflicting_retries": true,
+    "reverse_compensation_and_transient_failure_recovery": true,
+    "definitive_rejection_and_known_effect_compensation": true,
+    "actual_timeout_after_commit_reconciled_without_duplicate_effect": true,
+    "durable_orchestrator_restart_resume": true,
+    "unresolved_outcome_retained_as_manual_review": true,
+    "independent_http_resource_conservation": true
+  },
+  "controlled_faults": [
+    "inventory reply delayed two seconds after commit",
+    "one inventory release 503 before mutation",
+    "orchestrator paused after persisted inventory receipt then killed",
+    "persistent fulfillment 503 for one exact synthetic step"
+  ],
+  "processes": [
+    {
+      "role": "inventory",
+      "pid": 53043,
+      "port": 56045,
+      "boot_id": "d3b7b6878bb64f25a279c13c8ad6b408",
+      "ready": true
+    },
+    {
+      "role": "fulfillment",
+      "pid": 53046,
+      "port": 56046,
+      "boot_id": "10ec08f80762412c8331ff94d3896856",
+      "ready": true
+    },
+    {
+      "role": "orchestrator",
+      "pid": 53048,
+      "port": 56047,
+      "boot_id": "7c7307547c484a0eb176f5b8e428419f",
+      "ready": true
+    },
+    {
+      "role": "orchestrator",
+      "pid": 53061,
+      "port": 56047,
+      "boot_id": "5d86186fef874d1a880aafce9d0315c9",
+      "ready": true
+    }
+  ],
+  "initial_resources": {
+    "inventory": {
+      "participant": "inventory",
+      "capacity": 12,
+      "available": 12,
+      "reservations": [],
+      "receipt_count": 0
+    },
+    "fulfillment": {
+      "participant": "fulfillment",
+      "capacity": 4,
+      "available": 4,
+      "reservations": [],
+      "receipt_count": 0
+    }
+  },
+  "completed_before_cancel": {
+    "cancel_requested": false,
+    "history": [
+      {
+        "event": "submitted"
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 0
+      },
+      {
+        "event": "receipt",
+        "outcome": "reserved",
+        "source": "submitted",
+        "step": 0
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 1
+      },
+      {
+        "event": "receipt",
+        "outcome": "reserved",
+        "source": "submitted",
+        "step": 1
+      }
+    ],
+    "inflight": null,
+    "next_action": null,
+    "request": {
+      "key": "cancel-two",
+      "quantity": 2,
+      "slots": 1
+    },
+    "review_reason": null,
+    "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+    "state": "completed",
+    "steps": [
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "reserved",
+          "participant": "inventory",
+          "quantity": 2,
+          "reason": null,
+          "receipt_sha256": "6c95d06e0f65de58db039c2ebd795cc113039fc2c03cbed67d94adddfc63dbbb",
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "490e60aa3c3b2546fe14ab2db8415bf22b11e5fb044c53afdc369f98bc35f0d6"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "inventory",
+          "quantity": 2,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "490e60aa3c3b2546fe14ab2db8415bf22b11e5fb044c53afdc369f98bc35f0d6"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "reserved",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "reason": null,
+          "receipt_sha256": "2be6089f1fb71f4d998acc627d43145e9c9c0aceebec90a2791fd47d6bfc2c86",
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "e6dc02dc329698e428ffd4ea330286f511df9435564ad9808385107ecc6137bd"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "e6dc02dc329698e428ffd4ea330286f511df9435564ad9808385107ecc6137bd"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "release",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "276608a1e6f65affef4500ab096b2b830e6600223d5a3888199f69aefc6f92c6"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "release",
+          "participant": "inventory",
+          "quantity": 2,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "f7fa5144ecab67331cd156f82ccfafc2a33c6ee1d9a62641d3e4e02f27445a15"
+        },
+        "unknown": false
+      }
+    ],
+    "version": 4
+  },
+  "conflicting_retry": {
+    "code": "idempotency_conflict",
+    "status": 409
+  },
+  "cancelled_with_reverse_compensation": {
+    "cancel_requested": true,
+    "history": [
+      {
+        "event": "submitted"
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 0
+      },
+      {
+        "event": "receipt",
+        "outcome": "reserved",
+        "source": "submitted",
+        "step": 0
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 1
+      },
+      {
+        "event": "receipt",
+        "outcome": "reserved",
+        "source": "submitted",
+        "step": 1
+      },
+      {
+        "event": "cancellation_requested"
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 2
+      },
+      {
+        "event": "receipt",
+        "outcome": "released",
+        "source": "submitted",
+        "step": 2
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 3
+      },
+      {
+        "error": "injected_unavailable",
+        "event": "unknown",
+        "step": 3
+      },
+      {
+        "attempt": 2,
+        "event": "attempt",
+        "step": 3
+      },
+      {
+        "event": "receipt",
+        "outcome": "released",
+        "source": "submitted",
+        "step": 3
+      }
+    ],
+    "inflight": null,
+    "next_action": null,
+    "request": {
+      "key": "cancel-two",
+      "quantity": 2,
+      "slots": 1
+    },
+    "review_reason": null,
+    "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+    "state": "compensated",
+    "steps": [
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "reserved",
+          "participant": "inventory",
+          "quantity": 2,
+          "reason": null,
+          "receipt_sha256": "6c95d06e0f65de58db039c2ebd795cc113039fc2c03cbed67d94adddfc63dbbb",
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "490e60aa3c3b2546fe14ab2db8415bf22b11e5fb044c53afdc369f98bc35f0d6"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "inventory",
+          "quantity": 2,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "490e60aa3c3b2546fe14ab2db8415bf22b11e5fb044c53afdc369f98bc35f0d6"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "reserved",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "reason": null,
+          "receipt_sha256": "2be6089f1fb71f4d998acc627d43145e9c9c0aceebec90a2791fd47d6bfc2c86",
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "e6dc02dc329698e428ffd4ea330286f511df9435564ad9808385107ecc6137bd"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "e6dc02dc329698e428ffd4ea330286f511df9435564ad9808385107ecc6137bd"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "release",
+          "outcome": "released",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "reason": null,
+          "receipt_sha256": "ead694b969898c051d4729323c867e3fe1cef4ffa495abfaf70d40997f35093d",
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "276608a1e6f65affef4500ab096b2b830e6600223d5a3888199f69aefc6f92c6"
+        },
+        "request": {
+          "kind": "release",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "276608a1e6f65affef4500ab096b2b830e6600223d5a3888199f69aefc6f92c6"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 2,
+        "receipt": {
+          "kind": "release",
+          "outcome": "released",
+          "participant": "inventory",
+          "quantity": 2,
+          "reason": null,
+          "receipt_sha256": "9e2a0009b438c256efb445c56f5dc216b0fd0ecc741ca5b68a6f5e7a7f768c9e",
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "f7fa5144ecab67331cd156f82ccfafc2a33c6ee1d9a62641d3e4e02f27445a15"
+        },
+        "request": {
+          "kind": "release",
+          "participant": "inventory",
+          "quantity": 2,
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "step_id": "f7fa5144ecab67331cd156f82ccfafc2a33c6ee1d9a62641d3e4e02f27445a15"
+        },
+        "unknown": false
+      }
+    ],
+    "version": 11
+  },
+  "inventory_rejection": {
+    "cancel_requested": false,
+    "history": [
+      {
+        "event": "submitted"
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 0
+      },
+      {
+        "event": "receipt",
+        "outcome": "rejected",
+        "source": "submitted",
+        "step": 0
+      }
+    ],
+    "inflight": null,
+    "next_action": null,
+    "request": {
+      "key": "reject-stock",
+      "quantity": 20,
+      "slots": 1
+    },
+    "review_reason": null,
+    "saga_id": "2ce0a3683c4334e313da9a17e624e53e45c2455073f657c45d8699fd1aeb17bd",
+    "state": "rejected",
+    "steps": [
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "rejected",
+          "participant": "inventory",
+          "quantity": 20,
+          "reason": "insufficient_resource",
+          "receipt_sha256": "4e5518b478adcaf11b9d75049e427ea1d27bff94daf7ce2f5779634e588d6d0e",
+          "saga_id": "2ce0a3683c4334e313da9a17e624e53e45c2455073f657c45d8699fd1aeb17bd",
+          "step_id": "27d761b5f3fc79ad6117b84e4f063667e7b531de0290281851a04c298de2ebe5"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "inventory",
+          "quantity": 20,
+          "saga_id": "2ce0a3683c4334e313da9a17e624e53e45c2455073f657c45d8699fd1aeb17bd",
+          "step_id": "27d761b5f3fc79ad6117b84e4f063667e7b531de0290281851a04c298de2ebe5"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "reserve",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "2ce0a3683c4334e313da9a17e624e53e45c2455073f657c45d8699fd1aeb17bd",
+          "step_id": "b95b0207df0b5208bbe3edf23b281b517486e5ecedf969899886cc3273e6f40f"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "release",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "2ce0a3683c4334e313da9a17e624e53e45c2455073f657c45d8699fd1aeb17bd",
+          "step_id": "df8876ddcd73aea5814cefc0aabd15928b640c3a119eca39b3f3003850a89a62"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "release",
+          "participant": "inventory",
+          "quantity": 20,
+          "saga_id": "2ce0a3683c4334e313da9a17e624e53e45c2455073f657c45d8699fd1aeb17bd",
+          "step_id": "ca321708361d0a24d576e76c52689ee6a5956a2b5ffa147040b8cea4b89cab6f"
+        },
+        "unknown": false
+      }
+    ],
+    "version": 2
+  },
+  "fulfillment_rejection_compensated": {
+    "cancel_requested": false,
+    "history": [
+      {
+        "event": "submitted"
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 0
+      },
+      {
+        "event": "receipt",
+        "outcome": "reserved",
+        "source": "submitted",
+        "step": 0
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 1
+      },
+      {
+        "event": "receipt",
+        "outcome": "rejected",
+        "source": "submitted",
+        "step": 1
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 3
+      },
+      {
+        "event": "receipt",
+        "outcome": "released",
+        "source": "submitted",
+        "step": 3
+      }
+    ],
+    "inflight": null,
+    "next_action": null,
+    "request": {
+      "key": "reject-slot",
+      "quantity": 2,
+      "slots": 20
+    },
+    "review_reason": null,
+    "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+    "state": "compensated",
+    "steps": [
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "reserved",
+          "participant": "inventory",
+          "quantity": 2,
+          "reason": null,
+          "receipt_sha256": "15d4e30ace2c25713e7f65bd56551278b5772904ac72d698370e7178b5217ede",
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "step_id": "b578a0498a49f347ddd6da55eb0d65b3caadb98f27e185a88669d9c9b427c9e6"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "inventory",
+          "quantity": 2,
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "step_id": "b578a0498a49f347ddd6da55eb0d65b3caadb98f27e185a88669d9c9b427c9e6"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "rejected",
+          "participant": "fulfillment",
+          "quantity": 20,
+          "reason": "insufficient_resource",
+          "receipt_sha256": "fe946c409ce2a6b1b26031708ae1d1889cc7cd5d6111ff414e7d8835bc13fa3d",
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "step_id": "99f5c16892c932cd04ebd76c74044e104b55c9783499bc103a821676b026cdc1"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "fulfillment",
+          "quantity": 20,
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "step_id": "99f5c16892c932cd04ebd76c74044e104b55c9783499bc103a821676b026cdc1"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "release",
+          "participant": "fulfillment",
+          "quantity": 20,
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "step_id": "100ae7cade15491159c7e4245b617b1379b3c5e20da86caae223a394b049bd0b"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "release",
+          "outcome": "released",
+          "participant": "inventory",
+          "quantity": 2,
+          "reason": null,
+          "receipt_sha256": "23f592caeefa976bf1f577b9b6c9227a21be99b5617319582953ec19d62ec7d0",
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "step_id": "bd31a29990fce848208ace4c971ff618788b7cd61fb1afd5823808e0e4667fb0"
+        },
+        "request": {
+          "kind": "release",
+          "participant": "inventory",
+          "quantity": 2,
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "step_id": "bd31a29990fce848208ace4c971ff618788b7cd61fb1afd5823808e0e4667fb0"
+        },
+        "unknown": false
+      }
+    ],
+    "version": 6
+  },
+  "lost_committed_reply": {
+    "saga": {
+      "cancel_requested": false,
+      "history": [
+        {
+          "event": "submitted"
+        },
+        {
+          "attempt": 1,
+          "event": "attempt",
+          "step": 0
+        },
+        {
+          "error": "unknown_transport_outcome",
+          "event": "unknown",
+          "step": 0
+        },
+        {
+          "attempt": 2,
+          "event": "attempt",
+          "step": 0
+        },
+        {
+          "event": "receipt",
+          "outcome": "reserved",
+          "source": "reconciled",
+          "step": 0
+        },
+        {
+          "attempt": 1,
+          "event": "attempt",
+          "step": 1
+        },
+        {
+          "event": "receipt",
+          "outcome": "reserved",
+          "source": "submitted",
+          "step": 1
+        }
+      ],
+      "inflight": null,
+      "next_action": null,
+      "request": {
+        "key": "lost-reply",
+        "quantity": 2,
+        "slots": 1
+      },
+      "review_reason": null,
+      "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+      "state": "completed",
+      "steps": [
+        {
+          "attempts": 2,
+          "receipt": {
+            "kind": "reserve",
+            "outcome": "reserved",
+            "participant": "inventory",
+            "quantity": 2,
+            "reason": null,
+            "receipt_sha256": "8687e8b931e327e425f67b75a9c006c9b85b4ade169d3b004d48b9c73e926a03",
+            "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+            "step_id": "ad9a1729ee1642442f0dfabfdb0b3637f33004ac1f3bb75032335555750cc41e"
+          },
+          "request": {
+            "kind": "reserve",
+            "participant": "inventory",
+            "quantity": 2,
+            "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+            "step_id": "ad9a1729ee1642442f0dfabfdb0b3637f33004ac1f3bb75032335555750cc41e"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 1,
+          "receipt": {
+            "kind": "reserve",
+            "outcome": "reserved",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "reason": null,
+            "receipt_sha256": "04a46a3dc42c0b464dbfa758ed3c34bfa27dfb208a7ec4662d8273009adc4e46",
+            "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+            "step_id": "8f1b9a8c1df7d7fd5ce135492bf0d1c4dd8a9b122f487bb5caaf6d19d8ff8efc"
+          },
+          "request": {
+            "kind": "reserve",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+            "step_id": "8f1b9a8c1df7d7fd5ce135492bf0d1c4dd8a9b122f487bb5caaf6d19d8ff8efc"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 0,
+          "receipt": null,
+          "request": {
+            "kind": "release",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+            "step_id": "a4e01021ac702fa45d2b0808d463fd7400fb5c9e2ed1a21fddb642a3e40cfdba"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 0,
+          "receipt": null,
+          "request": {
+            "kind": "release",
+            "participant": "inventory",
+            "quantity": 2,
+            "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+            "step_id": "f8dc92646d83ceeed9f12f494acb80ce643feffc08cd48a4061d0cc49ff48457"
+          },
+          "unknown": false
+        }
+      ],
+      "version": 6
+    },
+    "independent_http_receipt": {
+      "role": "inventory",
+      "boot_id": "d3b7b6878bb64f25a279c13c8ad6b408",
+      "receipt": {
+        "kind": "reserve",
+        "outcome": "reserved",
+        "participant": "inventory",
+        "quantity": 2,
+        "reason": null,
+        "receipt_sha256": "8687e8b931e327e425f67b75a9c006c9b85b4ade169d3b004d48b9c73e926a03",
+        "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+        "step_id": "ad9a1729ee1642442f0dfabfdb0b3637f33004ac1f3bb75032335555750cc41e"
+      }
+    }
+  },
+  "restart": {
+    "controlled_boundary": {
+      "boundary": "inventory_receipt_persisted",
+      "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca"
+    },
+    "before": {
+      "cancel_requested": false,
+      "history": [
+        {
+          "event": "submitted"
+        },
+        {
+          "attempt": 1,
+          "event": "attempt",
+          "step": 0
+        },
+        {
+          "event": "receipt",
+          "outcome": "reserved",
+          "source": "submitted",
+          "step": 0
+        }
+      ],
+      "inflight": null,
+      "next_action": 1,
+      "request": {
+        "key": "restart",
+        "quantity": 1,
+        "slots": 1
+      },
+      "review_reason": null,
+      "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+      "state": "running",
+      "steps": [
+        {
+          "attempts": 1,
+          "receipt": {
+            "kind": "reserve",
+            "outcome": "reserved",
+            "participant": "inventory",
+            "quantity": 1,
+            "reason": null,
+            "receipt_sha256": "2a6ecc63ab08be6b85ad80a03e14fa81fc4c909c10c4568ff3782ca2decd41d0",
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "0048db1f5784369387f26c2584240e9721970ab948f7433c855b09f0cd3f0a1f"
+          },
+          "request": {
+            "kind": "reserve",
+            "participant": "inventory",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "0048db1f5784369387f26c2584240e9721970ab948f7433c855b09f0cd3f0a1f"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 0,
+          "receipt": null,
+          "request": {
+            "kind": "reserve",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "0e9791ba0524803a5b51e0df93da6ea6318d9e6c95fbb484ebd6c1d97a9ac9d3"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 0,
+          "receipt": null,
+          "request": {
+            "kind": "release",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "a94e467e64ceed077e6c9a8ce5760236e697cf2a5656781150fac2b16865ec0e"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 0,
+          "receipt": null,
+          "request": {
+            "kind": "release",
+            "participant": "inventory",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "84989b2df7b4b7f22fa8f30f240c781e5650ace5ce2baca0aa06e08c7437b772"
+          },
+          "unknown": false
+        }
+      ],
+      "version": 2
+    },
+    "stopped": {
+      "role": "orchestrator",
+      "pid": 53048,
+      "exit_code": -9,
+      "abrupt": true
+    },
+    "fresh_process": {
+      "role": "orchestrator",
+      "boot_id": "5d86186fef874d1a880aafce9d0315c9",
+      "pid": 53061,
+      "status": "running"
+    },
+    "after": {
+      "cancel_requested": false,
+      "history": [
+        {
+          "event": "submitted"
+        },
+        {
+          "attempt": 1,
+          "event": "attempt",
+          "step": 0
+        },
+        {
+          "event": "receipt",
+          "outcome": "reserved",
+          "source": "submitted",
+          "step": 0
+        },
+        {
+          "attempt": 1,
+          "event": "attempt",
+          "step": 1
+        },
+        {
+          "event": "receipt",
+          "outcome": "reserved",
+          "source": "submitted",
+          "step": 1
+        }
+      ],
+      "inflight": null,
+      "next_action": null,
+      "request": {
+        "key": "restart",
+        "quantity": 1,
+        "slots": 1
+      },
+      "review_reason": null,
+      "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+      "state": "completed",
+      "steps": [
+        {
+          "attempts": 1,
+          "receipt": {
+            "kind": "reserve",
+            "outcome": "reserved",
+            "participant": "inventory",
+            "quantity": 1,
+            "reason": null,
+            "receipt_sha256": "2a6ecc63ab08be6b85ad80a03e14fa81fc4c909c10c4568ff3782ca2decd41d0",
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "0048db1f5784369387f26c2584240e9721970ab948f7433c855b09f0cd3f0a1f"
+          },
+          "request": {
+            "kind": "reserve",
+            "participant": "inventory",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "0048db1f5784369387f26c2584240e9721970ab948f7433c855b09f0cd3f0a1f"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 1,
+          "receipt": {
+            "kind": "reserve",
+            "outcome": "reserved",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "reason": null,
+            "receipt_sha256": "57d202b551c1d1aded4c5f68742da316575d1832e6105755911855bd688875f8",
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "0e9791ba0524803a5b51e0df93da6ea6318d9e6c95fbb484ebd6c1d97a9ac9d3"
+          },
+          "request": {
+            "kind": "reserve",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "0e9791ba0524803a5b51e0df93da6ea6318d9e6c95fbb484ebd6c1d97a9ac9d3"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 0,
+          "receipt": null,
+          "request": {
+            "kind": "release",
+            "participant": "fulfillment",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "a94e467e64ceed077e6c9a8ce5760236e697cf2a5656781150fac2b16865ec0e"
+          },
+          "unknown": false
+        },
+        {
+          "attempts": 0,
+          "receipt": null,
+          "request": {
+            "kind": "release",
+            "participant": "inventory",
+            "quantity": 1,
+            "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+            "step_id": "84989b2df7b4b7f22fa8f30f240c781e5650ace5ce2baca0aa06e08c7437b772"
+          },
+          "unknown": false
+        }
+      ],
+      "version": 4
+    }
+  },
+  "manual_review": {
+    "cancel_requested": false,
+    "history": [
+      {
+        "event": "submitted"
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 0
+      },
+      {
+        "event": "receipt",
+        "outcome": "reserved",
+        "source": "submitted",
+        "step": 0
+      },
+      {
+        "attempt": 1,
+        "event": "attempt",
+        "step": 1
+      },
+      {
+        "error": "injected_unavailable",
+        "event": "unknown",
+        "step": 1
+      },
+      {
+        "attempt": 2,
+        "event": "attempt",
+        "step": 1
+      },
+      {
+        "error": "injected_unavailable",
+        "event": "unknown",
+        "step": 1
+      },
+      {
+        "attempt": 3,
+        "event": "attempt",
+        "step": 1
+      },
+      {
+        "error": "injected_unavailable",
+        "event": "unknown",
+        "step": 1
+      }
+    ],
+    "inflight": null,
+    "next_action": null,
+    "request": {
+      "key": "manual",
+      "quantity": 1,
+      "slots": 1
+    },
+    "review_reason": "attempt_budget_exhausted",
+    "saga_id": "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec",
+    "state": "manual_review",
+    "steps": [
+      {
+        "attempts": 1,
+        "receipt": {
+          "kind": "reserve",
+          "outcome": "reserved",
+          "participant": "inventory",
+          "quantity": 1,
+          "reason": null,
+          "receipt_sha256": "3e764111d22a88fb924b040075df7e7d512b5a3df085bc6cdb38f4fb383c5964",
+          "saga_id": "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec",
+          "step_id": "c3bed5cca5c67b19fb54857f9a11083adc54bcb975264a117fb3fcb966d51978"
+        },
+        "request": {
+          "kind": "reserve",
+          "participant": "inventory",
+          "quantity": 1,
+          "saga_id": "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec",
+          "step_id": "c3bed5cca5c67b19fb54857f9a11083adc54bcb975264a117fb3fcb966d51978"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 3,
+        "receipt": null,
+        "request": {
+          "kind": "reserve",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec",
+          "step_id": "f6f12b4c75d76dce6da5bb55f3277c942cd1f77dc511734ab41fa74ec4c4ae13"
+        },
+        "unknown": true
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "release",
+          "participant": "fulfillment",
+          "quantity": 1,
+          "saga_id": "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec",
+          "step_id": "7d37c085d9cad5037cf0bbb8a5e4b16bc8c988a060be35e079c8aa4a0ae8657b"
+        },
+        "unknown": false
+      },
+      {
+        "attempts": 0,
+        "receipt": null,
+        "request": {
+          "kind": "release",
+          "participant": "inventory",
+          "quantity": 1,
+          "saga_id": "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec",
+          "step_id": "6163b8d21f415fe145756720e38f26f8f170b5cb2fa00f31ae9e768c2c1a08c6"
+        },
+        "unknown": false
+      }
+    ],
+    "version": 8
+  },
+  "final_resources": {
+    "inventory": {
+      "participant": "inventory",
+      "capacity": 12,
+      "available": 8,
+      "reservations": [
+        {
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "quantity": 2,
+          "active": 0
+        },
+        {
+          "saga_id": "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec",
+          "quantity": 1,
+          "active": 1
+        },
+        {
+          "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+          "quantity": 1,
+          "active": 1
+        },
+        {
+          "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+          "quantity": 2,
+          "active": 1
+        },
+        {
+          "saga_id": "96bf47bb5ae2cf07b06def6e6afcf4799102f14b3e76411387d674a48acf853c",
+          "quantity": 2,
+          "active": 0
+        }
+      ],
+      "receipt_count": 8
+    },
+    "fulfillment": {
+      "participant": "fulfillment",
+      "capacity": 4,
+      "available": 2,
+      "reservations": [
+        {
+          "saga_id": "4ec7756c3d9a4e1db7b31790fbdaaea8d1e814730285ab41d15d8ed8907488c1",
+          "quantity": 1,
+          "active": 0
+        },
+        {
+          "saga_id": "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca",
+          "quantity": 1,
+          "active": 1
+        },
+        {
+          "saga_id": "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4",
+          "quantity": 1,
+          "active": 1
+        }
+      ],
+      "receipt_count": 5
+    }
+  },
+  "independent_expected_active_reservations": {
+    "inventory": {
+      "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4": 2,
+      "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca": 1,
+      "4f5b86f03ffa3bb7e76c0e973220c7c6c4b1c0af1a4e4c08ea19580de4754aec": 1
+    },
+    "fulfillment": {
+      "8d5cffcc0d304bc0fce3eff94e0c3ee978b98c1f173c6cfcec3853d5ed72f7c4": 1,
+      "58505f3c91b64bb21b5649634e20429b8cf0ba9c394dcdf6aa55e16fbb380fca": 1
+    }
+  },
+  "cleanup": {
+    "owned_processes_exited": true,
+    "owned_listeners_closed": true,
+    "owned_descriptors_closed": true,
+    "owned_http_clients_closed": true,
+    "all_cleanup_attempts_succeeded": true,
+    "owned_temporary_state_removed": true
+  },
+  "retained_child_logs": [
+    {
+      "name": "saga-ok8gpexs-inventory-0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "saga-ok8gpexs-fulfillment-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "saga-ok8gpexs-orchestrator-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    },
+    {
+      "name": "saga-ok8gpexs-orchestrator-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "truncated": false
+    }
+  ],
+  "database_files": [
+    {
+      "name": "fulfillment.db",
+      "bytes": 36864,
+      "sha256": "0f0791ffd60cea22e78d9538d1ad2071160371e9757fd93a9e550bb09b1145be"
+    },
+    {
+      "name": "inventory.db",
+      "bytes": 45056,
+      "sha256": "bcb0128a65ff3065bd6d55dee91660ae188949c14a9b1c58631931f2b3d23756"
+    },
+    {
+      "name": "orchestrator.db",
+      "bytes": 61440,
+      "sha256": "64671e2806423e571acabd49e996a67aa241967970e0dd1bc1c5f2aa99d4c3b9"
+    }
+  ],
+  "elapsed_seconds": 9.4503
+}

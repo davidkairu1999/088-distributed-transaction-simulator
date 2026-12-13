@@ -1,0 +1,30 @@
+[project]
+name = "project100-distributed-transaction-simulator"
+version = "1.0.0"
+requires-python = ">=3.12,<3.13"
+description = "Project 088: bounded, independently verified distributed systems laboratory"
+readme = "README.md"
+dependencies = ["fastapi==0.168.0", "pydantic==2.14.4", "uvicorn==0.56.0", "httpx==0.29.0"]
+[project.scripts]
+sagalab = "sagalab.__main__:main"
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["sagalab*"]
+[tool.setuptools.package-data]
+sagalab = ["*.json", "data/*.json", "data/*.txt"]
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--basetemp=.scratch/pytest"
+[tool.coverage.run]
+source = ["sagalab"]
+branch = true
+[tool.project100]
+package = "sagalab"
